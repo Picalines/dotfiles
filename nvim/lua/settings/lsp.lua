@@ -97,7 +97,7 @@ vim.lsp.config('basedpyright', {
 		basedpyright = {
 			disableTaggedHints = true,
 			analysis = {
-				ignore = { '**' },
+				ignore = { '/**' },
 			},
 		},
 	},
