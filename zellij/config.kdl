@@ -87,6 +87,8 @@ keybinds clear-defaults=true {
 
         bind "H" "[" { GoToPreviousTab; SwitchToMode "normal"; }
         bind "L" "]" { GoToNextTab; SwitchToMode "normal"; }
+        bind "{" { GoToPreviousSession; SwitchToMode "normal"; }
+        bind "}" { GoToNextSession; SwitchToMode "normal"; }
 
         bind "=" "+" { Resize "Increase"; }
         bind "-" "_" { Resize "Decrease"; }
@@ -102,6 +104,8 @@ keybinds clear-defaults=true {
             }
             SwitchToMode "normal"
         }
+
+        bind "a" { GoToNextAttention; }
 
         bind "d" { Detach; }
 
