@@ -24,7 +24,7 @@ serialize_pane_viewport true
 scrollback_lines_to_serialize 100
 serialization_interval 60
 disable_session_metadata false
-scroll_buffer_size 1000
+scroll_buffer_size 50_000
 on_force_close "detach"
 
 ui {
