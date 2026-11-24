@@ -128,6 +128,10 @@ if = "test %{app-bundle-id} = com.neovide.neovide"
 run = ["layout tiling", "move-node-to-workspace C"]
 
 [[on-window-detected]]
+if = "test %{app-bundle-id} = dev.zellij.Zellij"
+run = ["layout tiling", "move-node-to-workspace C"]
+
+[[on-window-detected]]
 if = "test %{app-bundle-id} = com.mitchellh.ghostty"
 run = ["layout tiling", "move-node-to-workspace C"]
 
