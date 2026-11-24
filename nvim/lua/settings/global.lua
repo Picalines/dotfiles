@@ -91,17 +91,23 @@ keys { 'n' } {
 	},
 }
 
-keys { 'n', 'x', 'o' } {
-	map('<Leader>c', 'clipboard register') '"+',
-	map('<Leader>x', 'void register') '"_',
+keys {
+	sub('Register: %s', { 'n', 'x', 'o' }) {
+		map('<Leader>c', 'clipboard') '"+',
+		map('<Leader>x', 'void') '"_',
+	},
+	sub { 'x' } {
+		map('p', 'pure replace') '"_dP',
+	},
 }
 
 keys 'Clipboard: %s' {
 	sub { 'n' } {
-		map('<D-c>', 'put last yanked') '<Cmd>let @+ = @@ | echo printf("%d chars yanked into \\"+", len(@@))<CR>',
+		map '<D-c>' '"*y',
+		map('<D-c><D-c>', 'put last yanked') '<Cmd>let @+ = @@ | echo printf("%d chars yanked into \\"+", len(@@))<CR>',
 	},
 	sub { 'x' } {
-		map('<D-c>', 'yank selection') '"+y',
+		map('<D-c>', 'yank') '"+y',
 	},
 }
 
@@ -117,10 +123,6 @@ keys { 'i' } {
 		map '<C-h>' '<Left>',
 		map('<C-p>', 'paste') '<C-r><C-o>"',
 	},
-}
-
-keys { 'x' } {
-	map 'p' '"_dP',
 }
 
 keys { 't' } {
