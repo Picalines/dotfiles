@@ -166,3 +166,5 @@ vmap k <pointer.moveUp>
 vmap l <pointer.moveRight>
 vmap o <pointer.swapPosition>
 vmap y <pointer.copyText><toNormalMode>
+
+source ~/.config.work/vieb/.viebrc
