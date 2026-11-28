@@ -111,20 +111,18 @@ augroup:on_user('TreeSitterStart', function(event)
 		return
 	end
 
-	vim.schedule(function()
-		local win = vim.fn.bufwinid(buf)
-		local cursor = vim.api.nvim_win_get_cursor(win)
+	local win = vim.fn.bufwinid(buf)
+	local cursor = vim.api.nvim_win_get_cursor(win)
 
-		vim.api.nvim_buf_call(buf, function()
-			vim.cmd 'normal! zx'
+	vim.api.nvim_buf_call(buf, function()
+		vim.cmd 'normal! zx'
 
-			vim.iter(lines_to_fold):each(function(line)
-				-- TODO: use lua api for folds
-				-- https://github.com/neovim/neovim/issues/19226
-				vim.cmd(string.format('silent! %dnormal zc', line + 1))
-			end)
+		vim.iter(lines_to_fold):each(function(line)
+			-- TODO: use lua api for folds
+			-- https://github.com/neovim/neovim/issues/19226
+			vim.cmd(string.format('silent! %dnormal zc', line + 1))
 		end)
-
-		vim.api.nvim_win_set_cursor(win, cursor)
 	end)
+
+	vim.api.nvim_win_set_cursor(win, cursor)
 end)
