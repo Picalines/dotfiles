@@ -60,10 +60,9 @@ func.once('lsp-progress-mute', function()
 	local builtin_handler = vim.lsp.handlers['$/progress']
 	vim.lsp.handlers['$/progress'] = function(err, result, ctx, config)
 		local client = vim.lsp.get_client_by_id(ctx.client_id)
-		if client and vim.tbl_contains(clients_with_muted_progress, client.name) then
-			return
+		if client and not vim.tbl_contains(clients_with_muted_progress, client.name) then
+			builtin_handler(err, result, ctx, config)
 		end
-		builtin_handler(err, result, ctx, config)
 	end
 end)
 
