@@ -68,12 +68,13 @@ augroup:on('UIEnter', '*', function()
 	}
 end)
 
-augroup:on_user('TreeSitterStart', function(event)
-	if vim.treesitter.query.get(event.data.language, 'indents') ~= nil then
-		-- TODO: wait until https://github.com/neovim/neovim/issues/38818
-		vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
-	end
-end)
+-- smartindent & autoindent work better...
+-- augroup:on_user('TreeSitterStart', function(event)
+-- 	if vim.treesitter.query.get(event.data.language, 'indents') ~= nil then
+-- 		-- TODO: wait until https://github.com/neovim/neovim/issues/38818
+-- 		vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+-- 	end
+-- end)
 
 ---@param buf integer
 ---@param language string

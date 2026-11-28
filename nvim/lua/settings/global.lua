@@ -6,6 +6,9 @@ local map, sub = keymap.map, keymap.sub
 local augroup = autocmd.group 'global'
 local keys = keymap.group 'settings.global'
 
+vim.go.autoindent = true
+vim.go.smartindent = true
+
 -- time before the swap file is written
 vim.go.updatetime = 250
 
