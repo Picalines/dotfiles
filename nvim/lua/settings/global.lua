@@ -22,17 +22,6 @@ vim.g.editorconfig = false
 vim.opt_global.fileformats = { 'unix' }
 vim.go.fileformat = 'unix'
 
--- prefer powershell on windows
-if vim.fn.executable 'powershell' == 1 then
-	vim.cmd [[
-		let &shell = executable('pwsh') ? 'pwsh' : 'powershell'
-		let &shellcmdflag = '-NoLogo -NonInteractive -ExecutionPolicy RemoteSigned -Command [Console]::InputEncoding=[Console]::OutputEncoding=[System.Text.UTF8Encoding]::new();$PSDefaultParameterValues[''Out-File:Encoding'']=''utf8'';$PSStyle.OutputRendering=''plaintext'';Remove-Alias -Force -ErrorAction SilentlyContinue tee;'
-		let &shellredir = '2>&1 | %%{ "$_" } | Out-File %s; exit $LastExitCode'
-		let &shellpipe  = '2>&1 | %%{ "$_" } | tee %s; exit $LastExitCode'
-		set shellquote= shellxquote=
-	]]
-end
-
 -- auto refresh files
 vim.go.autoread = true
 augroup:on({ 'FocusGained', 'TermLeave' }, '*', 'checktime')
@@ -66,6 +55,17 @@ function _G._custom_titlestring()
 	else
 		return string.format('%s : %s', vim.bo.buftype, vim.bo.filetype)
 	end
+end
+
+-- prefer powershell on windows
+if vim.fn.executable 'powershell' == 1 then
+	vim.cmd [[
+		let &shell = executable('pwsh') ? 'pwsh' : 'powershell'
+		let &shellcmdflag = '-NoLogo -NonInteractive -ExecutionPolicy RemoteSigned -Command [Console]::InputEncoding=[Console]::OutputEncoding=[System.Text.UTF8Encoding]::new();$PSDefaultParameterValues[''Out-File:Encoding'']=''utf8'';$PSStyle.OutputRendering=''plaintext'';Remove-Alias -Force -ErrorAction SilentlyContinue tee;'
+		let &shellredir = '2>&1 | %%{ "$_" } | Out-File %s; exit $LastExitCode'
+		let &shellpipe  = '2>&1 | %%{ "$_" } | tee %s; exit $LastExitCode'
+		set shellquote= shellxquote=
+	]]
 end
 
 -- MAPPINGS
