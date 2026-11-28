@@ -89,7 +89,7 @@ vim.lsp.enable {
 	'ts_query_ls',
 	'vimls',
 	'yamlls',
-	vim.fn.executable 'tsgo' == 1 and 'tsgo' or 'vtsls',
+	'vtsls',
 }
 
 vim.lsp.config('basedpyright', {
@@ -128,17 +128,6 @@ vim.lsp.config('vtsls', {
 		typescript = {
 			preferences = {
 				preferTypeOnlyAutoImports = true,
-			},
-		},
-	},
-})
-
-vim.lsp.config('tsgo', {
-	settings = {
-		typescript = {
-			preferences = {
-				preferTypeOnlyAutoImports = true,
-				importModuleSpecifier = 'non-relative',
 			},
 		},
 	},
