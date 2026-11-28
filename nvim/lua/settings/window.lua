@@ -30,9 +30,9 @@ end)
 vim.o.laststatus = 3
 vim.o.showtabline = 0
 
--- left columns
+-- left column
 vim.o.number = true
-vim.o.relativenumber = true
+vim.o.relativenumber = false
 vim.o.signcolumn = 'yes'
 
 -- cursor line
