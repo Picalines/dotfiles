@@ -80,8 +80,6 @@ keys { 'n' } {
 	},
 
 	sub { 'x' } {
-		map '<Space>' '<Nop>',
-
 		map '<C-u>' '<C-u>zz',
 		map '<C-d>' '<C-d>zz',
 		map 'n' 'nzzzv',
@@ -94,7 +92,7 @@ keys { 'n' } {
 	},
 }
 
-keys {
+keys {} {
 	sub('Register: %s', { 'n', 'x', 'o' }) {
 		map('<Leader>c', 'clipboard') '"+',
 		map('<Leader>x', 'void') '"_',
