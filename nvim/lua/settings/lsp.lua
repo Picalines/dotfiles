@@ -8,13 +8,6 @@ keys 'LSP: %s' {
 	map('<LocalLeader>r', 'rename') { vim.lsp.buf.rename },
 	map('<LocalLeader>a', 'action') { vim.lsp.buf.code_action },
 
-	map('<LocalLeader>ll', 'logs') {
-		expr = true,
-		function()
-			return string.format('<Cmd>e! %s<CR>', vim.lsp.log.get_filename())
-		end,
-	},
-
 	map('<LocalLeader>lR', 'restart') '<Cmd>lsp restart<CR>',
 
 	map('<LocalLeader>lf', 'format') { vim.lsp.buf.format },
@@ -26,6 +19,10 @@ keys 'LSP: %s' {
 		end,
 	},
 }
+
+vim.api.nvim_create_user_command('LspLog', function()
+	vim.cmd(string.format('e! %s', vim.lsp.log.get_filename()))
+end, {})
 
 vim.diagnostic.config {
 	update_in_insert = true,
