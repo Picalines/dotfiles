@@ -76,6 +76,7 @@ vim.lsp.enable {
 	'jsonls',
 	'lua_ls',
 	'mise',
+	'oxlint',
 	'roslyn_ls',
 	'ruff',
 	'rust_analyzer',
@@ -83,9 +84,9 @@ vim.lsp.enable {
 	'tailwindcss',
 	'tombi',
 	'ts_query_ls',
+	'tsc',
 	'vimls',
 	'yamlls',
-	'vtsls',
 }
 
 vim.lsp.config('basedpyright', {
