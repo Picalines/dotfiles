@@ -12,9 +12,9 @@ rust = "latest"
 uv = "latest"
 
 "cargo:bacon" = "latest"
-"cargo:dotune" = "latest"
 "cargo:pik" = "latest"
 "cargo:zsh-patina" = { version = "latest", os = "macos" }
+"github:Picalines/dotune" = "latest"
 "github:sxyazi/yazi" = { version = "latest", filter_bins = "yazi" }
 difftastic = "latest"
 fd = "latest"
