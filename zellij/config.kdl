@@ -19,7 +19,6 @@ stacked_resize true
 
 auto_layout true
 
-session_serialization true
 serialize_pane_viewport true
 scrollback_lines_to_serialize 100
 serialization_interval 60
@@ -159,13 +158,11 @@ keybinds clear-defaults=true {
         }
 
         bind "i" {
-            LaunchOrFocusPlugin "session-manager" {
-                floating true
-                move_to_focused_tab true
-                role "manager_focused"
-            }
-            ToggleFocusFullscreen
             SwitchToMode "normal"
+            SwitchSession {
+                name "home"
+                layout "home.kdl"
+            }
         }
 
         bind "c" {

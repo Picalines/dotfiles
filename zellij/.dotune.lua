@@ -9,4 +9,7 @@ local dst = OS.match {
 }
 
 Dot.link((src / 'config.kdl'):to(dst))
-Dot.link((src / 'layouts/default.kdl'):to(dst / 'layouts'))
+
+for _, layout in ipairs { 'default.kdl', 'home.kdl' } do
+	Dot.link((src / 'layouts' / layout):to(dst / 'layouts'))
+end

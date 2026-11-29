@@ -1,0 +1,14 @@
+attention {
+    startup_card "never"
+}
+
+session_serialization false
+
+layout {
+    pane borderless=true {
+        plugin location="zellij:session-manager" {
+            role "app_panel"
+            view "inbox"
+        }
+    }
+}
