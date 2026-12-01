@@ -156,6 +156,17 @@ vim.lsp.config('rust_analyzer', {
 	},
 })
 
+for _, workspace_only_server in ipairs {
+	'biome',
+	'eslint',
+	'graphql',
+	'oxlint',
+	'stylelint_lsp',
+	'tailwindcss',
+} do
+	vim.lsp.config(workspace_only_server, { workspace_required = true })
+end
+
 vim.lsp.config('lua_ls', {
 	settings = {
 		Lua = {
