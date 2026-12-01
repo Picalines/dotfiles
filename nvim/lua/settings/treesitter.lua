@@ -77,22 +77,16 @@ end)
 
 ---@param buf integer
 ---@param language string
-local function get_treesitter_trees(buf, language)
-	local parser = vim.treesitter.get_parser(buf, language)
-	return (parser and parser:parse()) or {}
-end
-
-augroup:on_user('TreeSitterStart', function(event)
-	local buf, language = event.data.buf, event.data.language
-
+local function apply_autofolds(buf, language)
 	local folds_query = vim.treesitter.query.get(language, 'folds')
 	local autofolds_query = vim.treesitter.query.get(language, 'autofolds')
 	if not folds_query or not autofolds_query then
 		return
 	end
 
+	local parser = vim.treesitter.get_parser(buf, language)
 	local lines_to_fold = {}
-	for _, tree in ipairs(get_treesitter_trees(buf, language)) do
+	for _, tree in ipairs(parser and parser:parse() or {}) do
 		for _, match in autofolds_query:iter_matches(tree:root(), buf) do
 			for id, nodes in ipairs(match) do
 				if autofolds_query.captures[id] == 'autofold' then
@@ -110,18 +104,36 @@ augroup:on_user('TreeSitterStart', function(event)
 		return
 	end
 
-	local win = vim.fn.bufwinid(buf)
-	local cursor = vim.api.nvim_win_get_cursor(win)
+	for _, win in ipairs(vim.fn.win_findbuf(buf)) do
+		vim.api.nvim_win_call(win, function()
+			if vim.wo.foldmethod ~= 'expr' then
+				return
+			end
 
-	vim.api.nvim_buf_call(buf, function()
-		vim.cmd 'normal! zx'
-
-		vim.iter(lines_to_fold):each(function(line)
-			-- TODO: use lua api for folds
-			-- https://github.com/neovim/neovim/issues/19226
-			vim.cmd(string.format('silent! %dnormal zc', line + 1))
+			local view = vim.fn.winsaveview()
+			vim.cmd 'normal! zx'
+			for _, line in ipairs(lines_to_fold) do
+				-- TODO: use lua api for folds
+				-- https://github.com/neovim/neovim/issues/19226
+				vim.cmd(string.format('silent! %dnormal! zc', line + 1))
+			end
+			vim.fn.winrestview(view)
 		end)
-	end)
+	end
+end
 
-	vim.api.nvim_win_set_cursor(win, cursor)
+augroup:on_user('TreeSitterStart', function(event)
+	apply_autofolds(event.data.buf, event.data.language)
+end)
+
+augroup:on('FileChangedShellPost', '*', function(event)
+	local buf = event.buf
+	if vim.bo[buf].modified or vim.fn.filereadable(event.match) == 0 then
+		return
+	end
+
+	local language = vim.treesitter.language.get_lang(vim.bo[buf].filetype)
+	if language then
+		apply_autofolds(buf, language)
+	end
 end)
