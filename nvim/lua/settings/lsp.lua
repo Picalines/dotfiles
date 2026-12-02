@@ -47,22 +47,6 @@ vim.diagnostic.config {
 	},
 }
 
--- TODO: https://github.com/microsoft/pyright/issues/11408
-func.once('lsp-progress-mute', function()
-	local clients_with_muted_progress = {
-		'basedpyright',
-		'pyright',
-	}
-
-	local builtin_handler = vim.lsp.handlers['$/progress']
-	vim.lsp.handlers['$/progress'] = function(err, result, ctx, config)
-		local client = vim.lsp.get_client_by_id(ctx.client_id)
-		if client and not vim.tbl_contains(clients_with_muted_progress, client.name) then
-			builtin_handler(err, result, ctx, config)
-		end
-	end
-end)
-
 vim.lsp.enable {
 	'basedpyright',
 	'bashls',
@@ -165,6 +149,14 @@ for _, workspace_only_server in ipairs {
 	'tailwindcss',
 } do
 	vim.lsp.config(workspace_only_server, { workspace_required = true })
+end
+
+for _, server_with_progress_muted in ipairs { 'basedpyright', 'pyright' } do
+	vim.lsp.config(server_with_progress_muted, {
+		handlers = {
+			['$/progress'] = function() end,
+		},
+	})
 end
 
 vim.lsp.config('lua_ls', {
