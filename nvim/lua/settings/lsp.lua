@@ -1,7 +1,10 @@
+local autocmd = require 'util.autocmd'
 local func = require 'util.func'
 local keymap = require 'mappet'
+local window = require 'util.window'
 local map = keymap.map
 
+local augroup = autocmd.group 'settings.lsp'
 local keys = keymap.group 'settings.lsp'
 
 keys 'LSP: %s' {
@@ -46,6 +49,32 @@ vim.diagnostic.config {
 		border = 'rounded',
 	},
 }
+
+if G_MIN_UI then
+	augroup:on('FileType', 'markdown', function(event)
+		for _, win in ipairs(vim.fn.win_findbuf(event.buf)) do
+			if window.is_lsp_hover_window(win) then
+				-- configure hover window
+				vim.api.nvim_win_set_config(win, { border = 'rounded' })
+				vim.wo[win].concealcursor = 'n'
+			end
+		end
+	end)
+end
+
+if G_UI2 then
+	augroup:on('LspProgress', '*', function(ev)
+		local value = ev.data.params.value
+		vim.api.nvim_echo({ { value.message or 'done' } }, false, {
+			id = 'lsp.' .. ev.data.params.token,
+			kind = 'progress',
+			source = 'vim.lsp',
+			title = value.title,
+			status = value.kind ~= 'end' and 'running' or 'success',
+			percent = value.percentage,
+		})
+	end)
+end
 
 vim.lsp.enable {
 	'basedpyright',

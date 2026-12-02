@@ -1,6 +1,8 @@
 return {
 	'folke/noice.nvim',
 
+	enabled = not G_MIN_UI,
+
 	lazy = false,
 
 	dependencies = {

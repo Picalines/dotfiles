@@ -8,20 +8,25 @@ local function colorscheme_init()
 	for _, hl_group in ipairs {
 		'EndOfBuffer',
 		'NonText',
-		'NormalFloat',
+		-- 'NormalFloat',
 		'SignColumn',
-		'StatusLine',
-		'StatusLineNC',
-		'StatusLineTerm',
-		'StatusLineTermNC',
-		'TabLine',
-		'TabLineFill',
+		-- 'StatusLine',
+		-- 'TabLine',
+		-- 'TabLineFill',
 		'WinBar',
 		'WinBarNC',
 		'WinSeparator',
 	} do
 		hl.clear(hl_group, { 'bg', 'reverse' })
 	end
+
+	hl.link('WinBarNC', 'WinBar')
+	hl.link('StatusLineNC', 'StatusLine')
+	hl.link('StatusLineTerm', 'StatusLine')
+	hl.link('StatusLineTermNC', 'StatusLine')
+
+	hl.link('MsgArea', 'NormalFloat')
+	hl.link('StatusLine', 'NormalFloat')
 end
 
 local augroup = autocmd.group 'settings.ui.colorscheme'

@@ -16,6 +16,13 @@
 vim.g.mapleader = ' '
 vim.g.maplocalleader = ';'
 
+G_UI2 = false
+G_MIN_UI = true
+
+if G_UI2 then
+	require('vim._core.ui2').enable { msg = { targets = 'msg' } }
+end
+
 local lazypath = vim.fn.stdpath 'data' .. '/lazy/lazy.nvim'
 if not vim.loop.fs_stat(lazypath) then
 	vim.fn.system {

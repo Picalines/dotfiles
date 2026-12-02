@@ -1,3 +1,5 @@
+local window = require 'util.window'
+
 return {
 	'MeanderingProgrammer/render-markdown.nvim',
 
@@ -32,6 +34,14 @@ return {
 		bullet = {
 			icons = { '', '', '󰨐', '󰜌' },
 			left_pad = 1,
+		},
+
+		ignore = function(buf)
+			return G_MIN_UI and window.is_lsp_hover_buffer(buf)
+		end,
+
+		patterns = {
+			markdown = { disable = not G_MIN_UI },
 		},
 	},
 }

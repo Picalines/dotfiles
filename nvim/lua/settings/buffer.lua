@@ -23,8 +23,8 @@ keys 'Buffer: %s' {
 	map('<C-w>t', 'vsplit terminal') '<Cmd>vsplit +terminal<CR><Cmd>startinsert<CR>',
 	map('<C-w>T', 'split terminal') '<Cmd>split +terminal<CR><Cmd>startinsert<CR>',
 
-	map('<LocalLeader>w', 'write') '<Cmd>silent w<CR>',
-	map('<Leader>w', 'write all') '<Cmd>silent wa!<CR>',
+	map('<LocalLeader>w', 'write') '<Cmd>w<CR>',
+	map('<Leader>w', 'write all') '<Cmd>wa!<CR>',
 
 	map('<LocalLeader>t', 'terminal here') '<Cmd>terminal<CR><Cmd>startinsert<CR>',
 

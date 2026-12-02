@@ -26,4 +26,16 @@ function M.layout_type(winnr, winlayout)
 	end
 end
 
+---@param win integer
+---@return boolean
+function M.is_lsp_hover_window(win)
+	return vim.w[win]['textDocument/hover'] ~= nil
+end
+
+---@param buf integer
+---@return boolean
+function M.is_lsp_hover_buffer(buf)
+	return vim.iter(vim.fn.win_findbuf(buf)):any(M.is_lsp_hover_window)
+end
+
 return M

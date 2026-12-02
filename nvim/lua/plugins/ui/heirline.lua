@@ -264,6 +264,14 @@ return {
 			},
 		}
 
+		if G_MIN_UI then
+			ViMode = {
+				condition = function()
+					return false
+				end,
+			}
+		end
+
 		local MacroRec = {
 			update = { 'RecordingEnter', 'RecordingLeave' },
 			hl = 'StatusLineMacro',
@@ -488,9 +496,6 @@ return {
 				vim.cmd.redrawstatus()
 			end)
 		)
-
-		vim.opt.showmode = false
-		vim.opt.showcmd = false
 
 		-- https://github.com/rebelot/heirline.nvim/issues/203#issuecomment-2208395807
 		vim.cmd [[:au VimLeavePre * set stl=]]

@@ -29,6 +29,8 @@ end)
 -- global status line
 vim.o.laststatus = 3
 vim.o.showtabline = 0
+vim.opt.showmode = G_MIN_UI
+vim.opt.showcmd = not G_MIN_UI
 
 -- left column
 vim.o.number = true
