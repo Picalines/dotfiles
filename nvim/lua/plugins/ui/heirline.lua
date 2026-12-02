@@ -35,6 +35,7 @@ return {
 		hl.pick(augroup, 'WinBarDirectory', { fg = 'Directory' })
 		hl.pick(augroup, 'WinBarFile', { fg = 'Normal' })
 		hl.pick(augroup, 'WinBarModified', { fg = '@diff.plus' })
+		hl.pick(augroup, 'WinBarSpecial', { fg = '@comment' })
 
 		local Space = { provider = ' ', hl = { fg = 'NONE' } }
 		local Align = { provider = '%=', hl = { fg = 'NONE' } }
@@ -156,6 +157,8 @@ return {
 		}
 
 		local TerminalWinBar = {
+			hl = 'WinBarSpecial',
+
 			condition = function()
 				return vim.bo.buftype == 'terminal'
 			end,
@@ -166,6 +169,8 @@ return {
 		}
 
 		local QuickfixWinBar = {
+			hl = 'WinBarSpecial',
+
 			condition = function()
 				return vim.bo.buftype == 'quickfix'
 			end,
