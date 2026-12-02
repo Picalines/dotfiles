@@ -1,5 +1,8 @@
 snippet dl "debug log"
-    console.log("!DEBUG!", $1)
+    console.log("!DEBUG!", "`expand('%:.')`:${TM_LINE_NUMBER}", $1)
+
+snippet todo "throw TODO"
+    throw new Error("!TODO! `expand('%:.')`:${TM_LINE_NUMBER}")
 
 snippet /* "jsdoc"
     /**
