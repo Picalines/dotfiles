@@ -19,22 +19,22 @@ return {
 
 		local augroup = autocmd.group 'heirline'
 
-		hl.pick(augroup, 'StatusLineDiffDelta', { fg = '@diff.delta', bg = 'StatusLine' })
-		hl.pick(augroup, 'StatusLineDiffMinus', { fg = '@diff.minus', bg = 'StatusLine' })
-		hl.pick(augroup, 'StatusLineDiffPlus', { fg = '@diff.plus', bg = 'StatusLine' })
-		hl.pick(augroup, 'StatusLineError', { fg = 'DiagnosticError', bg = 'StatusLine' })
-		hl.pick(augroup, 'StatusLineFlag', { fg = '@boolean', bg = 'StatusLine' })
-		hl.pick(augroup, 'StatusLineHint', { fg = 'DiagnosticHint', bg = 'StatusLine' })
-		hl.pick(augroup, 'StatusLineInfo', { fg = 'DiagnosticInfo', bg = 'StatusLine' })
-		hl.pick(augroup, 'StatusLineLsp', { fg = '@tag', bg = 'StatusLine' })
-		hl.pick(augroup, 'StatusLineMacro', { fg = '@keyword', bg = 'StatusLine' })
-		hl.pick(augroup, 'StatusLineModified', { fg = '@diff.plus', bg = 'StatusLine' })
-		hl.pick(augroup, 'StatusLineNormal', { fg = 'Normal', bg = 'StatusLine' })
-		hl.pick(augroup, 'StatusLineWarn', { fg = 'DiagnosticWarn', bg = 'StatusLine' })
-		hl.pick(augroup, 'StatusLineDirectory', { fg = 'Directory', bg = 'StatusLine' })
-		hl.pick(augroup, 'WinBarDirectory', { fg = 'Directory', bg = 'WinBar' })
-		hl.pick(augroup, 'WinBarFile', { fg = 'Normal', bg = 'WinBar' })
-		hl.pick(augroup, 'WinBarModified', { fg = '@diff.plus', bg = 'WinBar' })
+		hl.pick(augroup, 'StatusLineDiffDelta', { fg = '@diff.delta' })
+		hl.pick(augroup, 'StatusLineDiffMinus', { fg = '@diff.minus' })
+		hl.pick(augroup, 'StatusLineDiffPlus', { fg = '@diff.plus' })
+		hl.pick(augroup, 'StatusLineError', { fg = 'DiagnosticError' })
+		hl.pick(augroup, 'StatusLineFlag', { fg = '@boolean' })
+		hl.pick(augroup, 'StatusLineHint', { fg = 'DiagnosticHint' })
+		hl.pick(augroup, 'StatusLineInfo', { fg = 'DiagnosticInfo' })
+		hl.pick(augroup, 'StatusLineLsp', { fg = '@tag' })
+		hl.pick(augroup, 'StatusLineMacro', { fg = '@keyword' })
+		hl.pick(augroup, 'StatusLineModified', { fg = '@diff.plus' })
+		hl.pick(augroup, 'StatusLineNormal', { fg = 'Normal' })
+		hl.pick(augroup, 'StatusLineWarn', { fg = 'DiagnosticWarn' })
+		hl.pick(augroup, 'StatusLineDirectory', { fg = 'Directory' })
+		hl.pick(augroup, 'WinBarDirectory', { fg = 'Directory' })
+		hl.pick(augroup, 'WinBarFile', { fg = 'Normal' })
+		hl.pick(augroup, 'WinBarModified', { fg = '@diff.plus' })
 
 		local Space = { provider = ' ', hl = { fg = 'NONE' } }
 		local Align = { provider = '%=', hl = { fg = 'NONE' } }
