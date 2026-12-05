@@ -74,6 +74,30 @@ if G_UI2 then
 			percent = value.percentage,
 		})
 	end)
+elseif G_MIN_UI then
+	augroup:on('LspProgress', '*', function(ev)
+		local value = ev.data.params.value
+
+		if not (value.kind == 'begin' or value.kind == 'end') then
+			return
+		end
+
+		local client_id = ev.data.client_id
+		local client = vim.lsp.get_client_by_id(client_id)
+		if not client then
+			return
+		end
+
+		local done = value.kind == 'end'
+
+		vim.api.nvim_echo({ { done and 'done' or 'in progress' } }, false, {
+			id = 'lsp.' .. ev.data.params.token,
+			kind = 'progress',
+			source = 'vim.lsp',
+			title = string.format('[%s] %s', client.name, value.title),
+			status = done and 'success' or 'running',
+		})
+	end)
 end
 
 vim.lsp.enable {

@@ -2,7 +2,7 @@ return {
 	'j-hui/fidget.nvim',
 
 	lazy = true,
-	event = G_UI2 and {} or { 'LspAttach' },
+	event = G_UI2 or G_MIN_UI and {} or { 'LspAttach' },
 
 	opts = {
 		progress = {
