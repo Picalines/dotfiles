@@ -45,6 +45,12 @@ augroup:on_user(
 	end)
 )
 
+-- clear multi cursors on escape
+augroup:on_user('Dismiss', function()
+	local mc_ns = vim.api.nvim_create_namespace 'nvim.multicursor'
+	vim.api.nvim_buf_clear_namespace(0, mc_ns, 0, -1)
+end)
+
 -- terminal title
 vim.go.title = true
 vim.go.titlestring = 'nvim | %{v:lua._custom_titlestring()}'
