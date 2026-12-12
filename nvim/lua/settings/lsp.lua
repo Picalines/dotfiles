@@ -63,26 +63,33 @@ if G_MIN_UI then
 end
 
 if G_UI2 then
-	augroup:on('LspProgress', '*', function(ev)
-		local value = ev.data.params.value
+	augroup:on('LspProgress', '*', function(event)
+		local value = event.data.params.value
+
+		local client_id = event.data.client_id
+		local client = vim.lsp.get_client_by_id(client_id)
+		if not client then
+			return
+		end
+
 		vim.api.nvim_echo({ { value.message or 'done' } }, false, {
-			id = 'lsp.' .. ev.data.params.token,
+			id = 'lsp.' .. event.data.params.token,
 			kind = 'progress',
 			source = 'vim.lsp',
-			title = value.title,
+			title = string.format('[%s] %s', client.name, value.title),
 			status = value.kind ~= 'end' and 'running' or 'success',
 			percent = value.percentage,
 		})
 	end)
 elseif G_MIN_UI then
-	augroup:on('LspProgress', '*', function(ev)
-		local value = ev.data.params.value
+	augroup:on('LspProgress', '*', function(event)
+		local value = event.data.params.value
 
 		if not (value.kind == 'begin' or value.kind == 'end') then
 			return
 		end
 
-		local client_id = ev.data.client_id
+		local client_id = event.data.client_id
 		local client = vim.lsp.get_client_by_id(client_id)
 		if not client then
 			return
@@ -91,7 +98,7 @@ elseif G_MIN_UI then
 		local done = value.kind == 'end'
 
 		vim.api.nvim_echo({ { done and 'done' or 'in progress' } }, false, {
-			id = 'lsp.' .. ev.data.params.token,
+			id = 'lsp.' .. event.data.params.token,
 			kind = 'progress',
 			source = 'vim.lsp',
 			title = string.format('[%s] %s', client.name, value.title),
