@@ -95,7 +95,7 @@ function Buffer:on(event, callback_or_cmd, opts)
 	local callback, cmd = parse_callback_or_cmd(callback_or_cmd)
 
 	vim.api.nvim_create_autocmd(event, {
-		buffer = self._buf_id,
+		buf = self._buf_id,
 		callback = callback,
 		command = cmd,
 		once = opts.once,
