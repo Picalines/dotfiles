@@ -115,8 +115,8 @@ augroup:on('WinClosed', '*', function(event)
 	end
 end)
 
-augroup:on('TextYankPost', '*', function()
-	vim.hl.on_yank()
+augroup:on({ 'TextYankPost', 'TextPutPost' }, '*', function()
+	vim.hl.hl_op { higroup = 'DiffChange' }
 end)
 
 -- change width/height if the window's in a vertical/horizontal split
