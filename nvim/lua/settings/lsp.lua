@@ -1,5 +1,4 @@
 local autocmd = require 'util.autocmd'
-local func = require 'util.func'
 local keymap = require 'mappet'
 local window = require 'util.window'
 local map = keymap.map
