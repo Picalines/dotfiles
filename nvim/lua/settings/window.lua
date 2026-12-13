@@ -31,6 +31,9 @@ vim.o.laststatus = 3
 vim.o.showtabline = 0
 vim.opt.showmode = G_MIN_UI
 vim.opt.showcmd = not G_MIN_UI
+if G_UI2 then
+	vim.o.cmdheight = 0
+end
 
 -- left column
 vim.o.number = true
