@@ -76,17 +76,11 @@ augroup:on_user('TreeSitterStart', function(event)
 end)
 
 ---@param buf integer
----@param language string
-local function apply_autofolds(buf, language)
-	local folds_query = vim.treesitter.query.get(language, 'folds')
-	local autofolds_query = vim.treesitter.query.get(language, 'autofolds')
-	if not folds_query or not autofolds_query then
-		return
-	end
-
-	local parser = vim.treesitter.get_parser(buf, language)
+---@param parser vim.treesitter.LanguageTree
+---@param autofolds_query vim.treesitter.Query
+local function apply_autofolds(buf, parser, autofolds_query)
 	local lines_to_fold = {}
-	for _, tree in ipairs(parser and parser:parse() or {}) do
+	for _, tree in ipairs(parser:parse() or {}) do
 		for _, match in autofolds_query:iter_matches(tree:root(), buf) do
 			for id, nodes in ipairs(match) do
 				if autofolds_query.captures[id] == 'autofold' then
@@ -100,7 +94,9 @@ local function apply_autofolds(buf, language)
 		end
 	end
 
-	if #lines_to_fold == 0 then
+	local had_autofolds = vim.b[buf].has_autofolds
+	vim.b[buf].has_autofolds = #lines_to_fold > 0
+	if #lines_to_fold == 0 and not had_autofolds then
 		return
 	end
 
@@ -123,17 +119,29 @@ local function apply_autofolds(buf, language)
 end
 
 augroup:on_user('TreeSitterStart', function(event)
-	apply_autofolds(event.data.buf, event.data.language)
-end)
-
-augroup:on('FileChangedShellPost', '*', function(event)
-	local buf = event.buf
-	if vim.bo[buf].modified or vim.fn.filereadable(event.match) == 0 then
+	local buf, language = event.data.buf, event.data.language
+	if vim.b[buf].has_autofolds ~= nil then
 		return
 	end
 
-	local language = vim.treesitter.language.get_lang(vim.bo[buf].filetype)
-	if language then
-		apply_autofolds(buf, language)
+	local query = vim.treesitter.query.get(language, 'autofolds')
+	if not query or not vim.treesitter.query.get(language, 'folds') then
+		return
 	end
+
+	local parser = vim.treesitter.get_parser(buf, language)
+	if not parser then
+		return
+	end
+
+	apply_autofolds(buf, parser, query)
+
+	vim.api.nvim_buf_attach(buf, false, {
+		on_reload = function()
+			apply_autofolds(buf, parser, query)
+		end,
+		on_detach = function()
+			vim.b[buf].has_autofolds = nil
+		end,
+	})
 end)
