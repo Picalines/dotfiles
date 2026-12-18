@@ -1,6 +1,8 @@
 return {
 	'folke/snacks.nvim',
 
+	priority = 1500,
+
 	config = function(_, opts)
 		local snacks = require 'snacks'
 		snacks.setup(opts)
