@@ -41,7 +41,7 @@ end
 
 if app.client() == 'terminal' then
 	local ms_hour = 60 * 60 * 1000
-	local reset_quit_timer = func.debounce(ms_hour * 2, quit_if_saved)
+	local reset_quit_timer = func.debounce(ms_hour * 6, quit_if_saved)
 
 	vim.on_key(reset_quit_timer, ns)
 	reset_quit_timer()
