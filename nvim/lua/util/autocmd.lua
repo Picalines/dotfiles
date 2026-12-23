@@ -5,6 +5,7 @@ local SAFE_GROUP_FORMAT = 'config(%s)'
 M.UNSUB = {} -- return this in a callback to delete autocmd
 
 ---@class autocmd_event
+---@field event string
 ---@field buf integer
 ---@field match string
 ---@field data any

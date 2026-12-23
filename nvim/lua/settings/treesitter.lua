@@ -77,71 +77,74 @@ end)
 
 ---@param buf integer
 ---@param parser vim.treesitter.LanguageTree
----@param autofolds_query vim.treesitter.Query
-local function apply_autofolds(buf, parser, autofolds_query)
-	local lines_to_fold = {}
-	for _, tree in ipairs(parser:parse() or {}) do
-		for _, match in autofolds_query:iter_matches(tree:root(), buf) do
-			for id, nodes in ipairs(match) do
-				if autofolds_query.captures[id] == 'autofold' then
-					local start_line = nodes[1]:range()
-					local _, _, end_line = nodes[#nodes]:range()
-					if start_line ~= end_line then
-						table.insert(lines_to_fold, start_line)
-					end
+---@param query vim.treesitter.Query
+---@param capture string
+local function fold_captures(buf, parser, query, capture)
+	local lines = {}
+	for _, tree in ipairs(parser:trees()) do
+		for _, match in query:iter_matches(tree:root(), buf) do
+			for id, nodes in pairs(match) do
+				local first = nodes[1]:start()
+				local last = nodes[#nodes]:end_()
+				if query.captures[id] == capture and first < last then
+					table.insert(lines, first + 1)
 				end
 			end
 		end
 	end
 
+	-- Removing the last import block still requires clearing its old fold.
 	local had_autofolds = vim.b[buf].has_autofolds
-	vim.b[buf].has_autofolds = #lines_to_fold > 0
-	if #lines_to_fold == 0 and not had_autofolds then
+	vim.b[buf].has_autofolds = #lines > 0
+	if #lines == 0 and not had_autofolds then
 		return
 	end
 
-	for _, win in ipairs(vim.fn.win_findbuf(buf)) do
-		vim.api.nvim_win_call(win, function()
-			if vim.wo.foldmethod ~= 'expr' then
-				return
+	local function fold_window()
+		vim.cmd 'normal! zX'
+		for _, line in ipairs(lines) do
+			if vim.startswith(vim.treesitter.foldexpr(line), '>') then
+				vim.cmd.foldclose { range = { line } }
 			end
+		end
+	end
 
-			local view = vim.fn.winsaveview()
-			vim.cmd 'normal! zx'
-			for _, line in ipairs(lines_to_fold) do
-				-- TODO: use lua api for folds
-				-- https://github.com/neovim/neovim/issues/19226
-				vim.cmd(string.format('silent! %dnormal! zc', line + 1))
-			end
-			vim.fn.winrestview(view)
-		end)
+	for _, win in ipairs(vim.fn.win_findbuf(buf)) do
+		if vim.wo[win].foldmethod == 'expr' and vim.wo[win].foldexpr == vim.go.foldexpr then
+			vim.api.nvim_win_call(win, fold_window)
+		end
 	end
 end
 
 augroup:on_user('TreeSitterStart', function(event)
-	local buf, language = event.data.buf, event.data.language
-	if vim.b[buf].has_autofolds ~= nil then
+	vim.b[event.data.buf].pending_autofold = event.data.language
+end)
+
+augroup:on({ 'BufWinEnter', 'FileChangedShellPost' }, '*', function(event)
+	local buf = event.buf
+	local language = vim.b[buf].pending_autofold
+	if not language or #vim.fn.win_findbuf(buf) == 0 then
 		return
 	end
+	vim.b[buf].pending_autofold = nil
 
 	local query = vim.treesitter.query.get(language, 'autofolds')
-	if not query or not vim.treesitter.query.get(language, 'folds') then
-		return
-	end
-
 	local parser = vim.treesitter.get_parser(buf, language)
-	if not parser then
+	if not query or not parser then
 		return
 	end
 
-	apply_autofolds(buf, parser, query)
+	local function apply(err)
+		if not err and parser:is_valid(true) then
+			fold_captures(buf, parser, query, 'autofold')
+		end
+	end
 
-	vim.api.nvim_buf_attach(buf, false, {
-		on_reload = function()
-			apply_autofolds(buf, parser, query)
-		end,
-		on_detach = function()
-			vim.b[buf].has_autofolds = nil
-		end,
-	})
+	if event.event == 'BufWinEnter' then
+		parser:parse()
+		apply()
+	else
+		-- Tree-sitter queues foldexpr updates while parsing the reloaded buffer.
+		parser:parse(nil, vim.schedule_wrap(apply))
+	end
 end)
