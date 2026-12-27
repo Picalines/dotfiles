@@ -16,7 +16,7 @@
 vim.g.mapleader = ' '
 vim.g.maplocalleader = ';'
 
-G_UI2 = false
+G_UI2 = true
 G_MIN_UI = true
 
 if G_UI2 then
