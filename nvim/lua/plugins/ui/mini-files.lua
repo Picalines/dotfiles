@@ -9,7 +9,7 @@ return {
 
 	opts = {
 		mappings = {
-			close = 'q',
+			close = '<Esc>',
 			go_in_plus = 'l',
 			go_out = 'h',
 			mark_goto = "'",
@@ -55,7 +55,6 @@ return {
 		}
 
 		file_keys('Files: %s', { 'n', remap = true, nowait = true }) {
-			map('<Esc>', 'close') 'q',
 			map('<CR>', 'open') 'l',
 
 			map('<LocalLeader>w', 'synchronize') '=',
@@ -75,7 +74,7 @@ return {
 				end,
 			},
 
-			map('Z', 'zoxide') 'q:<C-b>Tz ',
+			map('Z', 'zoxide') '<Esc>:<C-b>Tz ',
 
 			map('gx', 'system open') {
 				function()
