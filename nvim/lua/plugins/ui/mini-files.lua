@@ -3,6 +3,10 @@ return {
 
 	lazy = false,
 
+	dependencies = {
+		'nanotee/zoxide.vim',
+	},
+
 	opts = {
 		mappings = {
 			close = 'q',
