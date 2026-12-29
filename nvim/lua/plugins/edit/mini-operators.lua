@@ -1,28 +1,24 @@
-return {
-	'nvim-mini/mini.operators',
+vim.pack.add { 'https://github.com/nvim-mini/mini.operators' }
 
-	event = 'VeryLazy',
+require('mini.operators').setup {
+	evaluate = {
+		prefix = 'g=',
+	},
 
-	opts = {
-		evaluate = {
-			prefix = 'g=',
-		},
+	multiply = {
+		prefix = 'gm',
+	},
 
-		multiply = {
-			prefix = 'gm',
-		},
+	replace = {
+		prefix = 'gr',
+		reindent_linewise = true,
+	},
 
-		replace = {
-			prefix = 'gr',
-			reindent_linewise = true,
-		},
+	sort = {
+		prefix = 'go',
+	},
 
-		sort = {
-			prefix = 'go',
-		},
-
-		exchange = {
-			prefix = 'gs',
-		},
+	exchange = {
+		prefix = 'gs',
 	},
 }

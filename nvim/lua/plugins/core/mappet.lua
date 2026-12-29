@@ -1,3 +1,1 @@
-return {
-	'Picalines/mappet.nvim',
-}
+vim.pack.add { 'https://github.com/Picalines/mappet.nvim' }

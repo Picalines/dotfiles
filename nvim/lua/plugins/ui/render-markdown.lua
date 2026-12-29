@@ -1,47 +1,43 @@
+vim.pack.add { 'https://github.com/MeanderingProgrammer/render-markdown.nvim' }
+
 local window = require 'util.window'
 
-return {
-	'MeanderingProgrammer/render-markdown.nvim',
+require('render-markdown').setup {
+	file_types = { 'markdown' },
 
-	ft = { 'markdown' },
+	render_modes = true,
 
-	opts = {
-		file_types = { 'markdown' },
+	heading = {
+		position = 'inline',
+		signs = {},
+		icons = {},
+		width = { 'full', 'block' },
+		left_pad = 1,
+		right_pad = 1,
+	},
 
-		render_modes = true,
+	code = {
+		sign = false,
+		style = 'normal',
+		border = 'thin',
+		left_pad = 1,
+	},
 
-		heading = {
-			position = 'inline',
-			signs = {},
-			icons = {},
-			width = { 'full', 'block' },
-			left_pad = 1,
-			right_pad = 1,
-		},
+	checkbox = {
+		bullet = true,
+		right_pad = 0,
+	},
 
-		code = {
-			sign = false,
-			style = 'normal',
-			border = 'thin',
-			left_pad = 1,
-		},
+	bullet = {
+		icons = { '', '', '󰨐', '󰜌' },
+		left_pad = 1,
+	},
 
-		checkbox = {
-			bullet = true,
-			right_pad = 0,
-		},
+	ignore = function(buf)
+		return G_MIN_UI and window.is_lsp_hover_buffer(buf)
+	end,
 
-		bullet = {
-			icons = { '', '', '󰨐', '󰜌' },
-			left_pad = 1,
-		},
-
-		ignore = function(buf)
-			return G_MIN_UI and window.is_lsp_hover_buffer(buf)
-		end,
-
-		patterns = {
-			markdown = { disable = not G_MIN_UI },
-		},
+	patterns = {
+		markdown = { disable = not G_MIN_UI },
 	},
 }

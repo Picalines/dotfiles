@@ -1,13 +1,9 @@
-return {
-	'nvim-mini/mini.splitjoin',
+vim.pack.add { 'https://github.com/nvim-mini/mini.splitjoin' }
 
-	event = 'VeryLazy',
-
-	opts = {
-		mappings = {
-			toggle = 'gj',
-			split = '',
-			join = '',
-		},
+require('mini.splitjoin').setup {
+	mappings = {
+		toggle = 'gj',
+		split = '',
+		join = '',
 	},
 }

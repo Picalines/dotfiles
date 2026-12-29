@@ -1,9 +1,7 @@
-return {
-	'tronikelis/ts-autotag.nvim',
+vim.pack.add { 'https://github.com/tronikelis/ts-autotag.nvim' }
 
-	opts = {
-		auto_rename = {
-			enabled = true,
-		},
+require('ts-autotag').setup {
+	auto_rename = {
+		enabled = true,
 	},
 }

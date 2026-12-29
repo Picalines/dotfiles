@@ -1,62 +1,54 @@
-return {
-	'nvim-mini/mini.diff',
+vim.pack.add { 'https://github.com/nvim-mini/mini.diff' }
 
-	init = function()
-		local diff = require 'mini.diff'
-		local keymap = require 'mappet'
-		local map, sub = keymap.map, keymap.sub
+local MiniDiff = require 'mini.diff'
+local keymap = require 'mappet'
+local map, sub = keymap.map, keymap.sub
 
-		local keys = keymap.group 'plugins.ui.mini-diff'
+MiniDiff.setup {
+	source = {
+		MiniDiff.gen_source.git(),
+		MiniDiff.gen_source.save(),
+	},
 
-		local function operator_expr(mode, textobject)
-			return function()
-				return diff.operator(mode) .. (textobject or '')
-			end
-		end
+	view = {
+		style = 'sign',
+		-- different widths are intentional
+		signs = { delete = '▍', add = '▍', change = '▌' },
+	},
 
-		keys 'Hunk: %s' {
-			map('<LocalLeader>d', 'diff') { diff.toggle_overlay },
+	mappings = {
+		textobject = 'ih',
+		goto_prev = '[h',
+		goto_next = ']h',
+		apply = '',
+		reset = '',
+		goto_first = '',
+		goto_last = '',
+	},
 
-			sub { expr = true, remap = true } {
-				map('<LocalLeader>ha', 'apply') { operator_expr('apply', 'ih') },
-				map('<LocalLeader>hr', 'reset') { operator_expr('reset', 'ih') },
+	options = {
+		wrap_goto = true,
+	},
+}
 
-				sub { 'x' } {
-					map('<LocalLeader>ha', 'apply') { operator_expr 'apply' },
-					map('<LocalLeader>hr', 'reset') { operator_expr 'reset' },
-				},
-			},
-		}
-	end,
+local keys = keymap.group 'plugins.ui.mini-diff'
 
-	opts = function()
-		local diff = require 'mini.diff'
+local function operator_expr(mode, textobject)
+	return function()
+		return MiniDiff.operator(mode) .. (textobject or '')
+	end
+end
 
-		return {
-			source = {
-				diff.gen_source.git(),
-				diff.gen_source.save(),
-			},
+keys 'Hunk: %s' {
+	map('<LocalLeader>d', 'diff') { MiniDiff.toggle_overlay },
 
-			view = {
-				style = 'sign',
-				-- different widths are intentional
-				signs = { delete = '▍', add = '▍', change = '▌' },
-			},
+	sub { expr = true, remap = true } {
+		map('<LocalLeader>ha', 'apply') { operator_expr('apply', 'ih') },
+		map('<LocalLeader>hr', 'reset') { operator_expr('reset', 'ih') },
 
-			mappings = {
-				textobject = 'ih',
-				goto_prev = '[h',
-				goto_next = ']h',
-				apply = '',
-				reset = '',
-				goto_first = '',
-				goto_last = '',
-			},
-
-			options = {
-				wrap_goto = true,
-			},
-		}
-	end,
+		sub { 'x' } {
+			map('<LocalLeader>ha', 'apply') { operator_expr 'apply' },
+			map('<LocalLeader>hr', 'reset') { operator_expr 'reset' },
+		},
+	},
 }

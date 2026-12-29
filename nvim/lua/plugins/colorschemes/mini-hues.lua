@@ -1,6 +1,1 @@
-return {
-	'nvim-mini/mini.hues',
-
-	lazy = false,
-	priority = 1000,
-}
+vim.pack.add { 'https://github.com/nvim-mini/mini.hues' }

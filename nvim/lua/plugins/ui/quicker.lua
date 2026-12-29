@@ -1,13 +1,7 @@
-return {
-	'stevearc/quicker.nvim',
+vim.pack.add { 'https://github.com/stevearc/quicker.nvim' }
 
-	ft = 'qf',
-
-	---@module "quicker"
-	---@type quicker.SetupOptions
-	opts = {
-		follow = {
-			enabled = true,
-		},
+require('quicker').setup {
+	follow = {
+		enabled = true,
 	},
 }

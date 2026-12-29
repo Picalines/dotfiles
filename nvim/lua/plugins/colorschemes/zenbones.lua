@@ -1,6 +1,4 @@
-return {
-	'zenbones-theme/zenbones.nvim',
-	dependencies = { 'rktjmp/lush.nvim' },
-	lazy = false,
-	priority = 1000,
+vim.pack.add {
+	'https://github.com/rktjmp/lush.nvim',
+	'https://github.com/zenbones-theme/zenbones.nvim',
 }

@@ -4,34 +4,33 @@ local SAFE_GROUP_FORMAT = 'config(%s)'
 
 M.UNSUB = {} -- return this in a callback to delete autocmd
 
----@class autocmd_event
----@field event string
----@field buf integer
----@field match string
----@field data any
+---@alias autocmd_event vim.api.keyset.create_autocmd.callback_args
 
 ---@class autocmd_opts
 ---@field once boolean?
 
 ---@alias autocmd_callback fun(event: autocmd_event): any
 
+---@param event string | string[]
 ---@param callback_or_cmd autocmd_callback | string
----@return fun(event: autocmd_event) | nil, string | nil
-local function parse_callback_or_cmd(callback_or_cmd)
-	local callback, cmd
-
+---@param opts vim.api.keyset.create_autocmd
+---@return fun() unsubscribe
+local function subscribe(event, callback_or_cmd, opts)
 	if type(callback_or_cmd) == 'function' then
-		callback = function(...)
-			return callback_or_cmd(...) == M.UNSUB
+		opts.callback = function(args)
+			return callback_or_cmd(args) == M.UNSUB
 		end
-
-		cmd = nil
 	else
-		callback = nil
-		cmd = callback_or_cmd
+		opts.command = callback_or_cmd
 	end
 
-	return callback, cmd
+	local id = vim.api.nvim_create_autocmd(event, opts)
+	return function()
+		-- A one-shot handler or M.UNSUB may have already removed it.
+		if #vim.api.nvim_get_autocmds { id = id } > 0 then
+			vim.api.nvim_del_autocmd(id)
+		end
+	end
 end
 
 ---@class AutocmdGroup
@@ -42,42 +41,31 @@ local Group = {}
 ---@param pattern string | string[]
 ---@param callback_or_cmd autocmd_callback | string
 ---@param opts autocmd_opts?
+---@return fun() unsubscribe
 function Group:on(event, pattern, callback_or_cmd, opts)
-	opts = vim.tbl_deep_extend('keep', opts or {}, { once = false })
-
-	local callback, cmd = parse_callback_or_cmd(callback_or_cmd)
-
-	vim.api.nvim_create_autocmd(event, {
+	return subscribe(event, callback_or_cmd, {
 		group = self._group_id,
 		pattern = pattern,
-		callback = callback,
-		command = cmd,
-		once = opts.once,
+		once = opts and opts.once,
 	})
 end
 
 ---@param event string | string[]
 ---@param callback_or_cmd autocmd_callback | string
 ---@param opts autocmd_opts?
+---@return fun() unsubscribe
 function Group:on_user(event, callback_or_cmd, opts)
 	return self:on('User', event, callback_or_cmd, opts)
 end
 
----@class group_opts
----@field clear? boolean
-
 ---@param name string
----@param opts? group_opts
+---@param opts? vim.api.keyset.create_augroup
 ---@return AutocmdGroup
 function M.group(name, opts)
-	opts = vim.tbl_deep_extend('keep', opts or {}, { clear = true })
-
 	name = string.format(SAFE_GROUP_FORMAT, name)
 
 	return setmetatable({
-		_group_id = vim.api.nvim_create_augroup(name, {
-			clear = opts.clear,
-		}),
+		_group_id = vim.api.nvim_create_augroup(name, opts or {}),
 	}, {
 		__index = Group,
 	})
@@ -90,16 +78,11 @@ local Buffer = {}
 ---@param event string | string[]
 ---@param callback_or_cmd autocmd_callback | string
 ---@param opts autocmd_opts?
+---@return fun() unsubscribe
 function Buffer:on(event, callback_or_cmd, opts)
-	opts = vim.tbl_deep_extend('keep', opts or {}, { once = false })
-
-	local callback, cmd = parse_callback_or_cmd(callback_or_cmd)
-
-	vim.api.nvim_create_autocmd(event, {
+	return subscribe(event, callback_or_cmd, {
 		buf = self._buf_id,
-		callback = callback,
-		command = cmd,
-		once = opts.once,
+		once = opts and opts.once,
 	})
 end
 

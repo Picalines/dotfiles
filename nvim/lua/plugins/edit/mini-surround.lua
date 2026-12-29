@@ -1,43 +1,37 @@
-return {
-	'nvim-mini/mini.surround',
+vim.pack.add { 'https://github.com/nvim-mini/mini.surround' }
 
-	event = 'VeryLazy',
+require('mini.surround').setup {
+	n_lines = 20,
 
-	opts = {
-		n_lines = 20,
+	respect_selection_type = true,
 
-		respect_selection_type = true,
+	search_method = 'cover_or_next',
 
-		search_method = 'cover_or_next',
+	silent = true,
 
-		silent = true,
+	highlight_duration = 500,
 
-		highlight_duration = 500,
+	mappings = {
+		add = 's',
+		delete = 'ds',
+		replace = 'cs',
+		find = '',
+		find_left = '',
 
-		mappings = {
-			add = 's',
-			delete = 'ds',
-			replace = 'cs',
-			find = '',
-			find_left = '',
-
-			highlight = '',
-			suffix_last = '',
-			suffix_next = '',
-			update_n_lines = '',
-		},
-
-		custom_surroundings = nil,
+		highlight = '',
+		suffix_last = '',
+		suffix_next = '',
+		update_n_lines = '',
 	},
 
-	init = function()
-		local keymap = require 'mappet'
-		local map = keymap.map
+	custom_surroundings = nil,
+}
 
-		local keys = keymap.group 'plugins.edit.mini-surround'
+local keymap = require 'mappet'
+local map = keymap.map
 
-		keys('surround %s', { 'n' }) {
-			map('ss', 'line') { remap = true, 's_' },
-		}
-	end,
+local keys = keymap.group 'plugins.edit.mini-surround'
+
+keys('surround %s', { 'n' }) {
+	map('ss', 'line') { remap = true, 's_' },
 }

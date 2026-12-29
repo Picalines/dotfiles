@@ -242,7 +242,7 @@ vim.lsp.config('lua_ls', {
 				checkThirdParty = false,
 				library = {
 					vim.env.VIMRUNTIME,
-					vim.fn.stdpath 'data' .. '/lazy',
+					vim.fn.stdpath 'data' .. '/site/pack/core/opt',
 				},
 			},
 		})

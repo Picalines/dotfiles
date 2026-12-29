@@ -1,12 +1,8 @@
-return {
-	'nvim-mini/mini.align',
+vim.pack.add { 'https://github.com/nvim-mini/mini.align' }
 
-	event = 'VeryLazy',
-
-	opts = {
-		mappings = {
-			start = 'ga',
-			start_with_preview = 'gA',
-		},
+require('mini.align').setup {
+	mappings = {
+		start = 'ga',
+		start_with_preview = 'gA',
 	},
 }

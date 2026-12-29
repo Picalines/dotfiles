@@ -1,53 +1,45 @@
-return {
-	'https://codeberg.org/andyg/leap.nvim',
+vim.pack.add { 'https://codeberg.org/andyg/leap.nvim' }
 
-	event = 'VeryLazy',
+local leap = require 'leap'
 
-	config = function()
-		local leap = require 'leap'
+leap.opts.case_sensitive = false
 
-		leap.opts.case_sensitive = false
+leap.opts.special_keys.next_target = { '<Enter>' }
+leap.opts.special_keys.prev_target = { '<S-Enter>' }
+leap.opts.special_keys.next_group = { '<Tab>' }
+leap.opts.special_keys.prev_group = { '<S-Tab>' }
 
-		leap.opts.special_keys.next_target = { '<Enter>' }
-		leap.opts.special_keys.prev_target = { '<S-Enter>' }
-		leap.opts.special_keys.next_group = { '<Tab>' }
-		leap.opts.special_keys.prev_group = { '<S-Tab>' }
+leap.opts.labels = 'sjklhodweimbuyvrgtaqpcxzSFJKLHODWEIMBUYVRGTAQPCXZ'
+leap.opts.safe_labels = 'fFtThHlLMuUG' -- "I never press X right after jump"
 
-		leap.opts.labels = 'sjklhodweimbuyvrgtaqpcxzSFJKLHODWEIMBUYVRGTAQPCXZ'
-		leap.opts.safe_labels = 'fFtThHlLMuUG' -- "I never press X right after jump"
+leap.opts.vim_opts['go.hlsearch'] = false
+leap.opts.vim_opts['wo.spell'] = false
+leap.opts.vim_opts['wo.conceallevel'] = nil -- for mini.files
 
-		leap.opts.vim_opts['go.hlsearch'] = false
-		leap.opts.vim_opts['wo.spell'] = false
-		leap.opts.vim_opts['wo.conceallevel'] = nil -- for mini.files
-	end,
+local keymap = require 'mappet'
+local map, sub = keymap.map, keymap.sub
 
-	init = function()
-		local keymap = require 'mappet'
-		local map, sub = keymap.map, keymap.sub
+local keys = keymap.group 'plugins.edit.leap'
 
-		local keys = keymap.group 'plugins.edit.leap'
+keys 'Leap: %s' {
+	sub { 'n', 'x', 'o' } {
+		map('f', 'to') '<Plug>(leap-forward)',
+		map('F', 'backward to') '<Plug>(leap-backward)',
+		map('t', 'till') '<Plug>(leap-forward-till)',
+		map('T', 'backward till') '<Plug>(leap-backward-till)',
+	},
 
-		keys 'Leap: %s' {
-			sub { 'n', 'x', 'o' } {
-				map('f', 'to') '<Plug>(leap-forward)',
-				map('F', 'backward to') '<Plug>(leap-backward)',
-				map('t', 'till') '<Plug>(leap-forward-till)',
-				map('T', 'backward till') '<Plug>(leap-backward-till)',
-			},
+	sub { 'n', 'o' } {
+		map('R', 'remote') '<Plug>(leap-visit)',
+	},
 
-			sub { 'n', 'o' } {
-				map('R', 'remote') '<Plug>(leap-visit)',
-			},
-
-			sub { 'x', 'o' } {
-				map('an', 'treesitter node') {
-					function()
-						require('leap.treesitter').select {
-							opts = require('leap.user').with_traversal_keys('n', 'N'),
-						}
-					end,
-				},
-			},
-		}
-	end,
+	sub { 'x', 'o' } {
+		map('an', 'treesitter node') {
+			function()
+				require('leap.treesitter').select {
+					opts = require('leap.user').with_traversal_keys('n', 'N'),
+				}
+			end,
+		},
+	},
 }

@@ -13,6 +13,8 @@
 --
 -- configuration
 
+vim.loader.enable()
+
 vim.g.mapleader = ' '
 vim.g.maplocalleader = ';'
 
@@ -23,21 +25,9 @@ if G_UI2 then
 	require('vim._core.ui2').enable { msg = { targets = 'msg' } }
 end
 
-local lazypath = vim.fn.stdpath 'data' .. '/lazy/lazy.nvim'
-if not vim.loop.fs_stat(lazypath) then
-	vim.fn.system {
-		'git',
-		'clone',
-		'--filter=blob:none',
-		'https://github.com/folke/lazy.nvim.git',
-		'--branch=stable',
-		lazypath,
-	}
-end
-vim.opt.rtp:prepend(lazypath)
-
 math.randomseed(os.time())
 
+local app = require 'util.app'
 local autocmd = require 'util.autocmd'
 local persist = require 'util.persist'
 
@@ -47,5 +37,28 @@ local augroup = autocmd.group 'init'
 augroup:on('ColorScheme', '*', 'doautocmd User ColorSchemeInit')
 augroup:on('ColorScheme', '*', 'doautocmd User ColorSchemePatch')
 
-pcall(require, 'plugins')
-pcall(require, 'settings')
+local newly_installed = {}
+local unsub_pack_installed = augroup:on('PackChanged', '*', function(event)
+	if event.data.kind == 'install' then
+		newly_installed[event.data.spec.name] = event.data.path
+	end
+end)
+
+local with_ui = app.client() ~= 'vscode'
+
+require 'plugins.core'
+if with_ui then
+	require 'plugins.colorschemes'
+end
+
+require 'settings'
+
+require 'plugins.edit'
+if with_ui then
+	require 'plugins.ui'
+end
+
+unsub_pack_installed()
+if next(newly_installed) then
+	vim.api.nvim_exec_autocmds('User', { pattern = 'PacksInstalled', data = newly_installed })
+end

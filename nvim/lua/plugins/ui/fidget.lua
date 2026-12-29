@@ -1,22 +1,21 @@
-return {
-	'j-hui/fidget.nvim',
+if G_UI2 or G_MIN_UI then
+	return
+end
 
-	lazy = true,
-	event = (G_UI2 or G_MIN_UI) and {} or { 'LspAttach' },
+vim.pack.add { 'https://github.com/j-hui/fidget.nvim' }
 
-	opts = {
-		progress = {
-			display = {
-				done_icon = '',
-			},
+require('fidget').setup {
+	progress = {
+		display = {
+			done_icon = '',
 		},
-		notification = {
-			window = {
-				border = 'rounded',
-				winblend = 0,
-				x_padding = 0,
-				align = 'top',
-			},
+	},
+	notification = {
+		window = {
+			border = 'rounded',
+			winblend = 0,
+			x_padding = 0,
+			align = 'top',
 		},
 	},
 }
