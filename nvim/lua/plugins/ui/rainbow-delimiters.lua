@@ -7,6 +7,11 @@ return {
 
 	main = 'rainbow-delimiters.setup',
 
+	init = function()
+		-- TODO: https://github.com/HiPhish/rainbow-delimiters.nvim/issues/228
+		vim.treesitter.query.set('vim', 'rainbow-delimiters', '')
+	end,
+
 	opts = {
 		highlight = {
 			'RainbowDelimiterYellow',
