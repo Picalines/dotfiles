@@ -113,7 +113,7 @@ end)
 
 -- go to previous window when closing
 augroup:on('WinClosed', '*', function(event)
-	if event.match == tostring(vim.api.nvim_get_current_win()) then
+	if event.win == vim.api.nvim_get_current_win() then
 		vim.cmd 'wincmd p'
 	end
 end)
