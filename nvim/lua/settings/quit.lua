@@ -1,4 +1,3 @@
-local app = require 'util.app'
 local autocmd = require 'util.autocmd'
 local func = require 'util.func'
 local keymap = require 'mappet'
@@ -39,7 +38,7 @@ local function quit_if_saved()
 	end
 end
 
-if app.client() == 'terminal' then
+if G_CLIENT == 'terminal' then
 	local ms_hour = 60 * 60 * 1000
 	local reset_quit_timer = func.debounce(ms_hour * 6, quit_if_saved)
 

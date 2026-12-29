@@ -18,6 +18,11 @@ vim.loader.enable()
 vim.g.mapleader = ' '
 vim.g.maplocalleader = ';'
 
+---@type 'terminal' | 'neovide' | 'vscode'
+G_CLIENT = vim.g.neovide and 'neovide' or vim.g.vscode and 'vscode' or 'terminal'
+---@type 'windows' | 'macos' | 'linux'
+G_OS = vim.fn.has 'win32' == 1 and 'windows' or vim.fn.has 'macunix' == 1 and 'macos' or 'linux'
+
 G_UI2 = true
 G_MIN_UI = true
 
@@ -27,7 +32,6 @@ end
 
 math.randomseed(os.time())
 
-local app = require 'util.app'
 local autocmd = require 'util.autocmd'
 local persist = require 'util.persist'
 
@@ -44,7 +48,7 @@ local unsub_pack_installed = augroup:on('PackChanged', '*', function(event)
 	end
 end)
 
-local with_ui = app.client() ~= 'vscode'
+local with_ui = G_CLIENT ~= 'vscode'
 
 require 'plugins.core'
 if with_ui then

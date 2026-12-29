@@ -1,4 +1,3 @@
-local app = require 'util.app'
 local func = require 'util.func'
 local keymap = require 'mappet'
 local signal = require 'util.signal'
@@ -62,7 +61,7 @@ keys 'Neovide: %s' {
 
 	map('<Leader>ug', 'toggle opacity') { toggle_opacity },
 
-	sub { when = app.os() == 'macos' } {
+	sub { when = G_OS == 'macos' } {
 		map('<D-w>', 'write all and quit') '<Cmd>wa | qa!<CR>',
 		map('<D-n>', 'new window') {
 			'<Cmd>silent !open --new -b com.neovide.neovide<CR>',
