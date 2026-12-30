@@ -48,6 +48,9 @@ local unsub_pack_installed = augroup:on('PackChanged', '*', function(event)
 	end
 end)
 
+vim.opt.rtp:append(vim.fn.expand '~/.config.work/nvim')
+vim.opt.rtp:append(vim.fn.expand '~/.config.local/nvim')
+
 local with_ui = G_CLIENT ~= 'vscode'
 
 require 'plugins.core'
