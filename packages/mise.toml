@@ -6,7 +6,7 @@ idiomatic_version_file_enable_tools = ["node", "python"]
 
 [tools]
 node = "latest"
-python = { version = "3.14", _.python.venv = { path = ".venv", create = true } }
+python = "latest"
 rust = "latest"
 uv = "latest"
 
